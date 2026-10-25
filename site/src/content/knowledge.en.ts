@@ -7,13 +7,13 @@ export const knowledgeEn: Record<string, Source> = {
     org: "Berger-Levrault",
     period: "since Jan. 2026",
     title: "AI Engineer, Athena platform",
-    text: "AI Engineer in Berger-Levrault's AI R&D team, in Toulouse. Athena is the group's agentic platform, wired into its clients' documents and business APIs (local government, healthcare, legal, industry, maintenance, public-sector HR): 100k documents, 6-month pilot with 70 users, production rollout under way. Athena went from POC to product and targets all of the group's clients. Needs gathered from business units and client workshops, iterations on field feedback. Julien works across the whole chain, from agent architecture to deployment at the client, often in domains he did not know the day before.",
+    text: "AI Engineer in Berger-Levrault's AI R&D team, in Toulouse. Athena is the group's agentic platform, wired into its clients' documents and business APIs (local government, healthcare, legal, industry, maintenance, public-sector HR): 250k documents, 6-month pilot with 70 users, feedback coming in. Athena went from POC to product and targets all of the group's clients. Needs gathered from business units and client workshops, iterations on field feedback. Julien works across the whole chain, from agent architecture to production on the platform, often in domains he did not know the day before. Deployment at client sites is handled by other teams.",
   },
   "bl-harness": {
     org: "Berger-Levrault",
     period: "since Jan. 2026",
     title: "Agent harness",
-    text: "Architecture designed and owned by Julien (LangChain, LangGraph). Moved from a router (one agent per task) to a single agent loop configured per profile and extended through middleware: persistent memory, human approval of sensitive actions, context management (summarisation, token budget), guardrails, skills, sub-agents. Prompt caching shared across conversations, tenants and clients: inference costs cut by an estimated 40-50%. Shared event contract and explicit context management. Both architectures run side by side in production, compared on the same evaluation bench. Julien led the redesign in workshops, but it was a team effort: skills, sub-agents, source citations, handling of documents uploaded by the user. Now migrating to Deep Agents.",
+    text: "Architecture designed by Julien, the team's go-to person on it (LangChain, LangGraph, Pydantic AI depending on the workflow). Rebuilt tool-first: a single agent loop, configured per profile and extended through middleware, that calls RAG, web search, a calculator and MCP servers as tools. Middleware: persistent memory, human approval of sensitive actions, context management (summarisation, token budget), guardrails, skills, sub-agents, a shared event contract. The same loop carries Deep Agents planning and sub-agents. Prompt caching shared across conversations, tenants and clients: inference costs cut by 40%, measured on a dataset. Decisions made as a team, in workshops: skills, sub-agents, source citations, handling of documents uploaded by the user.",
   },
   "bl-tools": {
     org: "Berger-Levrault",
@@ -37,7 +37,7 @@ export const knowledgeEn: Record<string, Source> = {
     org: "Berger-Levrault",
     period: "since Jan. 2026",
     title: "Content-extractor",
-    text: "It started as a simple image-extraction service that was hard to extend. Julien rebuilt it entirely for OCR, images, PDF and DOCX, then added audio transcription. Multimodal extraction: FastAPI service redesigned from scratch, 7 pipelines, async batch processing (Celery and the Mistral batch API), factory/registry architecture. Deployed, -50% on extraction costs. Julien also made the data pipeline more modular (configurable chunkers for the research team).",
+    text: "It started as a simple image-extraction service that was hard to extend. Julien rebuilt it entirely, on his own, for OCR, images, PDF and DOCX, then added audio transcription. Multimodal extraction: FastAPI service redesigned from scratch, 7 pipelines, async batch processing (Celery and the Mistral batch API), factory/registry architecture. Deployed, -50% on extraction costs. Julien also made the data pipeline more modular (configurable chunkers for the research team).",
   },
   "bl-templates": {
     org: "Berger-Levrault",
@@ -48,8 +48,8 @@ export const knowledgeEn: Record<string, Source> = {
   "bl-hr-data": {
     org: "Berger-Levrault",
     period: "since Jan. 2026",
-    title: "Business data structuring",
-    text: "Automating public-sector training plans, a field Julien did not know: needs extracted from annual reviews, normalised, deduplicated, grouped across employees and matched against a training catalogue (structured outputs). Pipeline designed from scratch; demonstrator shown to stakeholders, industrialisation under way. Enriched RAG ingestion on Airflow, as a team: per-client pipelines (PDFs, manuals, work orders, machine documentation) extended with data augmentation, chunking, embeddings and generated questions and keywords that get indexed, more than 5 DAGs, roughly one per client, across about ten clients.",
+    title: "Training plans and RAG ingestion",
+    text: "LLM workflow to schedule sessions in public-sector training plans, a field Julien did not know: needs extracted from annual reviews, normalised, deduplicated, grouped across employees and matched against a training catalogue (structured outputs). Pipeline designed from scratch, as a team of two; demonstrator shown to stakeholders, industrialisation under way. Enriched RAG ingestion, as a team, on the existing Airflow pipeline: contributed to chunking and integrated the content-extractor; per-client pipelines (PDFs, manuals, work orders, machine documentation) extended with data augmentation, chunking, embeddings and generated questions and keywords that get indexed, more than 5 DAGs, roughly one per client, across about ten clients.",
   },
   "bl-team": {
     org: "Berger-Levrault",
@@ -58,10 +58,10 @@ export const knowledgeEn: Record<string, Source> = {
     text: "An AI R&D team of about twelve people. On the applied side: 3 AI engineers including Julien, 1 designer, 1 DevOps. Working closely with the research team (1 manager, 1 researcher, 3 PhD students, one of them on hallucination reduction; GraphRAG). Tracked in Jira. Julien also worked on a voice API. What Julien likes about the role: R&D, touching everything (data, platform, agents, MCP) and seeing his services go to production.",
   },
   "cnrs": {
-    org: "CNRS (PNRIA)",
+    org: "CNRS",
     period: "Dec. 2021 to Jan. 2026",
     title: "Machine Learning Engineer",
-    text: "Engineer embedded in research teams (weather, astrophysics, materials, ethology, biology): 10+ projects of 6 to 12 months, two in parallel, from requirements to delivery, for Météo France, CNES, CEA and INEE. Training and fine-tuning on the Jean Zay supercomputer (up to 8 GPUs with DDP, Slurm, PyTorch profiling).",
+    text: "Engineer embedded in research teams (weather, astrophysics, materials, ethology, biology): 10+ projects of 6 to 12 months, two in parallel, from requirements to delivery, for Météo France, CNES, CEA and CNRS labs. Training and fine-tuning on the Jean Zay supercomputer (up to 8 GPUs with DDP, Slurm, PyTorch profiling).",
   },
   "cnrs-pnria": {
     org: "CNRS (PNRIA)",
@@ -76,10 +76,10 @@ export const knowledgeEn: Record<string, Source> = {
     text: "A 12-month project in two phases. Goal: generate the members of an ensemble forecast, which are costly to compute, at lower cost. State of the art leading to diffusion models, a DDPM trained on AROME data then conditioned on context. Multi-GPU training and fine-tuning in PyTorch. Designed MetScore, a modular library of 30+ metrics driven by YAML configuration, deployed on Jean Zay and still in production. POC: quality equal to or better than StyleGAN with 20% less compute thanks to DDIM sampling. Third author, AIES 2025.",
   },
   "cnrs-deepfaune": {
-    org: "CNRS, INEE",
+    org: "CNRS",
     period: "2021 to 2026",
     title: "DeepFaune",
-    text: "Species recognition on camera-trap images. Fine-tuned YOLOv8 on 1.5M images (24 classes) with class-imbalance handling (augmentation, oversampling), tracking tests (DeepSORT, too slow), YOLO model comparison for the CPU speed and quality trade-off, inference optimisation (batching, GPU, multi-CPU), support for the team on Jean Zay. 93% accuracy, 3x faster inference. Peer-reviewed publication.",
+    text: "Species recognition on camera-trap images. Fine-tuned YOLOv8 on 1.5M images (24 classes) with class-imbalance handling (augmentation, oversampling), tracking tests (DeepSORT, too slow), YOLO model comparison for the CPU speed and quality trade-off, inference optimisation (batching, GPU, multi-CPU), support for the team on Jean Zay. 93% accuracy, 3x faster inference. Co-author of the paper, European Journal of Wildlife Research, 2023.",
   },
   "cnrs-bigsf": {
     org: "CNRS, for CNES",
@@ -91,7 +91,7 @@ export const knowledgeEn: Record<string, Source> = {
     org: "CNRS, for CEA",
     period: "2021 to 2026",
     title: "AUTOFILL",
-    text: "Completing nanomaterial characterisation signals that are costly to measure. Autoencoders (ResVAE) to reconstruct the signals, then a PairVAE to translate from one measurement technique to another (LES and SAXS). 0.98 MAE. Advised the team on data formats (HDF5).",
+    text: "Completing nanomaterial characterisation signals that are costly to measure. Autoencoders (ResVAE) to reconstruct the signals, then a PairVAE to translate from one measurement technique to another (LES and SAXS). Advised the team on data formats (HDF5).",
   },
   "cnrs-morphogan": {
     org: "CNRS, Université de Lorraine",
@@ -127,7 +127,7 @@ export const knowledgeEn: Record<string, Source> = {
     org: "Publications",
     period: "2025",
     title: "Two peer-reviewed papers",
-    text: "\"Enriching Operational High-Resolution Ensemble Forecasts with StyleGAN-2\", Artificial Intelligence for the Earth Systems (AIES), vol. 4 no. 1, 2025, third author. \"The DeepFaune initiative: automatic identification of European fauna\", co-author.",
+    text: "\"Enriching Operational High-Resolution Ensemble Forecasts with StyleGAN-2\", Artificial Intelligence for the Earth Systems (AIES), vol. 4 no. 1, 2025, third author. \"The DeepFaune initiative: automatic identification of European fauna\", European Journal of Wildlife Research, 2023, co-author.",
   },
   "open-source": {
     org: "Open source",
@@ -139,7 +139,7 @@ export const knowledgeEn: Record<string, Source> = {
     org: "Skills",
     period: "",
     title: "Stack",
-    text: "Agentic systems: agent harnesses (agent loop, tool calling, middleware, memory, human-in-the-loop), LangChain, LangGraph, Deep Agents, RAG, GraphRAG, MCP (client and server, FastMCP), Structured Outputs, agent security (prompt injection), evals (golden sets, LLM-as-judge, A/B testing), multimodal (OCR, vision, audio), fine-tuning. Languages and data: Python, PyTorch, PyTorch Lightning, scikit-learn, FastAPI, SQL, Weaviate, PostgreSQL, MongoDB, GeoPandas, HDF5, Hugging Face, Mistral and OpenAI APIs, C#. Infrastructure: Docker, Singularity, Conda, GitLab CI, AWS, Celery, RabbitMQ, S3 and MinIO, Airflow, MLFlow, Langfuse, Slurm, Linux.",
+    text: "Agentic systems: agent harnesses (agent loop, tool calling, middleware, memory, human-in-the-loop), LangChain, LangGraph, Deep Agents, Pydantic AI, RAG, GraphRAG, MCP (client and server, FastMCP), Structured Outputs, agent security (prompt injection), evals (golden sets, LLM-as-judge, A/B testing), multimodal (OCR, vision, audio), fine-tuning. Languages and data: Python (typing, Pydantic, unit tests), PyTorch, PyTorch Lightning, scikit-learn, FastAPI, SQL, Weaviate, PostgreSQL, MongoDB, GeoPandas, HDF5, Hugging Face, Mistral and OpenAI APIs, C#. Infrastructure: Docker, Singularity, Conda, GitLab CI, AWS, Celery, RabbitMQ, S3 and MinIO, Airflow, MLFlow, Langfuse, Slurm, Linux.",
   },
   "mobility": {
     org: "Availability",

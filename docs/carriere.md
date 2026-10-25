@@ -35,8 +35,9 @@ Toulouse, département R&D IA transverse.
 ### Contexte
 
 - **Athena** est la plateforme agentique de Berger-Levrault, branchée sur les documents et les APIs métier de ses clients : collectivités, santé, juridique, industrie, maintenance, RH publique.
-- Julien l'a rejointe au stade du POC. Elle est devenue un produit : 100k documents, un pilote de six mois avec 70 utilisateurs (environ 30 en début de pilote), une mise en production en cours. Objectif : servir tous les clients du groupe.
-- Besoins recueillis auprès des business units et en ateliers clients, itérations sur les retours terrain. Il travaille sur toute la chaîne, de l'architecture agentique au déploiement chez le client, souvent sur des métiers qu'il découvre.
+- Julien l'a rejointe au stade du POC. Elle est devenue un produit : 250k documents, un pilote de six mois avec 70 utilisateurs (environ 30 en début de pilote), dont les retours arrivent. Objectif : servir tous les clients du groupe.
+- Besoins recueillis auprès des business units et en ateliers clients, itérations sur les retours terrain. Il travaille sur toute la chaîne, de l'architecture agentique à la mise en production sur la plateforme, souvent sur des métiers qu'il découvre. Ce n'est pas lui qui déploie chez les clients.
+- Dans le CV, l'équipe R&D IA compte 7 personnes (dit par Julien). Le découpage ci-dessous en donne davantage : **à faire trancher par Julien**.
 - **Équipe** (une douzaine de personnes). Côté applicatif : 3 ingénieurs IA dont Julien, 1 designer, 1 DevOps. Côté recherche : 1 manager, 1 chercheur, 3 doctorants (dont une sur la réduction des hallucinations ; sujets GraphRAG). Julien est côté applicatif, très connecté à la recherche. Suivi sur Jira, collaboration avec designer et dev front.
 - Ce qu'il aime dans ce poste : la R&D, toucher à tout (données, plateforme, agents, MCP, voix) et voir ses services partir en production.
 
@@ -51,12 +52,12 @@ Toulouse, département R&D IA transverse.
 
 #### Harnais agentique d'Athena (en production)
 
-- **Problème :** un routeur aiguillait chaque question vers un agent dédié (RAG, APIs MCP, rapports). Chaque nouveau besoin demandait un nouveau graphe.
-- **Ce qu'il a fait :** conçu et porté, en ateliers avec l'équipe, une boucle agentique unique sur LangChain et LangGraph, configurée par profil et étendue par des middlewares : mémoire persistante, validation humaine des actions sensibles, résumé du contexte sous budget de tokens, garde-fous, skills, sous-agents, contrat d'événements commun.
-- Les deux architectures tournent en parallèle en production et passent sur le même banc d'évaluation. Migration en cours vers Deep Agents.
+- **Contexte (à ne pas mettre en avant) :** au départ, un routeur aiguillait chaque question vers un agent dédié (RAG, APIs MCP, rapports). Julien préfère parler de la refonte tool-first que du routeur.
+- **Ce qu'il a fait :** conçu l'architecture, référent de l'équipe sur le sujet (décisions prises ensemble, en ateliers). Refonte en agent tool-first : une boucle agentique unique sur LangChain, LangGraph et Pydantic AI (selon les workflows), configurée par profil et étendue par des middlewares : mémoire persistante, validation humaine des actions sensibles, résumé du contexte sous budget de tokens, garde-fous, skills, sous-agents, contrat d'événements commun.
+- La même boucle porte la planification et les sous-agents de Deep Agents. Ne pas écrire « migration », « en cours » ni « pas ouvert aux utilisateurs ».
 - Travail d'équipe pour les skills, les sous-agents, la citation des sources et les documents déposés.
-- **Résultat :** -40 à -50 % de coûts d'inférence grâce à un prompt caching partagé entre conversations, tenants et clients. **Toujours écrire « estimé ».**
-- Stack : LangChain, LangGraph, Deep Agents, Python.
+- **Résultat :** -40 % de coûts d'inférence grâce à un prompt caching partagé entre conversations, tenants et clients, **mesuré sur un jeu de données**.
+- Stack : LangChain, LangGraph, Pydantic AI, Deep Agents, Python.
 
 #### Outils et réponses sourcées
 
@@ -81,7 +82,7 @@ Toulouse, département R&D IA transverse.
 #### Content-extractor (déployé)
 
 - **Problème :** au départ, un extracteur d'images simple, peu modulable, et des appels LLM coûteux sur de gros volumes.
-- **Ce qu'il a fait :** service FastAPI repensé de zéro, 7 pipelines (OCR, images, PDF, DOCX, puis transcription audio) derrière une architecture factory/registry ; traitement par lots asynchrone avec Celery et l'API batch de Mistral.
+- **Ce qu'il a fait (seul) :** service FastAPI repensé de zéro, 7 pipelines (OCR, images, PDF, DOCX, puis transcription audio) derrière une architecture factory/registry ; traitement par lots asynchrone avec Celery et l'API batch de Mistral.
 - **Résultat :** -50 % sur les coûts d'extraction.
 
 #### Agent de templates (en production)
@@ -92,19 +93,21 @@ Toulouse, département R&D IA transverse.
 #### Plans de formation et ingestion RAG (démonstrateur)
 
 - **Problème :** construire les plans de formation du secteur public à partir des comptes rendus d'entretiens annuels, un métier qu'il ne connaissait pas.
-- Chaîne LLM conçue de zéro : extraction des besoins, normalisation, dédoublonnage, regroupement entre collaborateurs, rapprochement avec un catalogue de formations (structured outputs). Démonstrateur présenté aux parties prenantes, industrialisation en cours.
-- En équipe, ingestion RAG sous Airflow : plus de 5 DAGs, à peu près un par client, sur une dizaine de clients (PDF, notices, ordres de travail, documentation machine), enrichie par data augmentation, chunking, embeddings, questions et mots-clés générés puis indexés, filtres temporels.
+- Chaîne LLM conçue de zéro, à deux : un workflow qui sert à planifier les sessions des plans de formation. Extraction des besoins, normalisation, dédoublonnage, regroupement entre collaborateurs, rapprochement avec un catalogue de formations (structured outputs). Démonstrateur présenté aux parties prenantes, industrialisation en cours.
+- En équipe, ingestion RAG sur la pipeline Airflow existante (déjà là à son arrivée ; il a contribué au chunking et intégré le content-extractor) : plus de 5 DAGs, à peu près un par client, sur une dizaine de clients (PDF, notices, ordres de travail, documentation machine), enrichie par data augmentation, chunking, embeddings, questions et mots-clés générés puis indexés, filtres temporels.
 
 ---
 
-## CNRS (PNRIA) : Machine Learning Engineer (déc. 2021 à janv. 2026, 4 ans)
+## CNRS : Machine Learning Engineer (déc. 2021 à janv. 2026, 4 ans)
+
+Intitulé du contrat : ingénieur IA (ingénieur de recherche). Julien garde « Machine Learning Engineer », sans le mot « recherche ». Dans le CV, pas de sigles PNRIA ni INEE ; le site peut expliquer le programme en toutes lettres.
 
 Toulouse.
 
 ### Contexte
 
 - Membre du réseau d'une vingtaine d'ingénieurs du Programme national de recherche en IA, en appui gratuit aux équipes de recherche de toute la France. Les chercheurs étaient experts de leur domaine, rarement de l'IA : l'équipe apportait la conception du code, l'entraînement des modèles et l'usage des supercalculateurs.
-- Plus de 10 projets de 6 à 12 mois, toujours deux en parallèle, pour Météo France, le CNES, le CEA, l'INEE, des universités et laboratoires.
+- Plus de 10 projets de 6 à 12 mois, toujours deux en parallèle, pour Météo France, le CNES, le CEA, des laboratoires du CNRS (dont l'INEE) et des universités.
 - Supercalculateur Jean Zay : jusqu'à 8 GPUs en DDP, Slurm, profiling PyTorch.
 - Ce que le poste demandait : changer de domaine tous les six mois (météo, écologie, génétique, nanomatériaux, spatial, papillons), vulgariser auprès de chercheurs non informaticiens, être force de proposition, tenir tout le cycle (données, entraînement, déploiement, monitoring, tests).
 
@@ -116,16 +119,16 @@ Toulouse.
 - **Phase 1 (6 mois) :** état de l'art jusqu'aux modèles de diffusion ; DDPM entraîné sans contexte sur les données AROME pour valider l'approche ; puis conditionnement par le contexte (bruit modifié à chaque étape, image de contexte concaténée, approche multimodale).
 - **Phase 2 :** conception de MetScore, librairie modulaire de plus de 30 métriques météo pilotée par une configuration YAML (avant, chaque métrique vivait dans un script différent, écrit par plusieurs personnes). Déployée sur Jean Zay, toujours en production chez Météo France.
 - **Résultat :** qualité égale ou meilleure que StyleGAN avec 20 % de calcul en moins (échantillonnage DDIM).
-- Publication : troisième auteur, AIES 2025.
+- Publication : troisième auteur, revue *Artificial Intelligence for the Earth Systems* (AMS), 2025. Toujours préciser « revue » ou « AMS » : AIES est aussi le sigle d'une conférence d'éthique de l'IA.
 - Stack : PyTorch, DDPM, DDIM, StyleGAN, Docker, CI/CD, tests unitaires, Jean Zay (DDP, 8 GPUs).
 
-#### DeepFaune, CNRS et INEE (publié)
+#### DeepFaune, CNRS (publié)
 
 - **Problème :** reconnaître les espèces sur les images de pièges photographiques : 1,5 million d'images, 24 classes.
 - Fine-tuning de **YOLOv8** (confirmé par Julien ; l'ancien prompt disait YOLOv5, c'est une erreur). Dataset très déséquilibré : augmentation de données et oversampling.
 - Comparaison de toute la famille YOLO pour le compromis vitesse sur CPU et qualité ; tracking testé (DeepSORT) et écarté, trop lent.
 - Pipeline d'inférence optimisée (batching, GPU si possible, multi-CPU) ; accompagnement de l'équipe sur Jean Zay.
-- **Résultat :** 93 % de précision sur 24 espèces, inférence 3 fois plus rapide, publication peer-reviewed (co-auteur).
+- **Résultat :** 93 % de précision sur 24 espèces, inférence 3 fois plus rapide, publication peer-reviewed (co-auteur, *European Journal of Wildlife Research*, 2023).
 - Stack : YOLOv8, PyTorch, multi-GPU, Slurm, DeepSORT.
 
 #### BIGSF, CNES (open source)
@@ -139,7 +142,7 @@ Toulouse.
 - **Problème :** les mesures de nanomatériaux par lumière et rayons X produisent des signaux 1D coûteux, qui ne couvrent pas tous les matériaux, tailles et formes.
 - Autoencodeurs (ResVAE) pour reconstruire les signaux, puis un PairVAE pour traduire d'une technique à l'autre (LES vers SAXS et inversement).
 - Conseil à l'équipe non informaticienne sur ses formats de données (passage à HDF5). Librairie paramétrable.
-- **Résultat :** MAE de 0,98.
+- Ne plus citer la MAE (0,98) : retirée du CV et du site.
 - Stack : PyTorch Lightning, ResVAE, PairVAE, CNN, HDF5, MLflow.
 
 #### MORPHOGAN, Université de Lorraine
@@ -185,7 +188,7 @@ Toulouse.
 ## Publications
 
 - « Enriching Operational High-Resolution Ensemble Forecasts with StyleGAN-2 », *Artificial Intelligence for the Earth Systems* (AIES), vol. 4, n° 1, 2025. Troisième auteur, peer-reviewed. Issu du projet GENS avec Météo France.
-- « The DeepFaune initiative: a collaborative effort towards the automatic identification of European fauna in camera trap images ». Co-auteur, peer-reviewed.
+- « The DeepFaune initiative: a collaborative effort towards the automatic identification of European fauna in camera trap images », *European Journal of Wildlife Research*, vol. 69, article 113, 2023 (Rigoudy et al.). Co-auteur, peer-reviewed.
 
 ## Open source
 
@@ -198,11 +201,11 @@ Toulouse.
 
 ## Compétences
 
-- **Systèmes agentiques :** harnais d'agents (boucle agentique, tool calling, middlewares, mémoire, human-in-the-loop), LangChain, LangGraph, Deep Agents, RAG, GraphRAG, MCP (client et serveur, FastMCP), structured outputs, sécurité des agents (prompt injection), evals (golden sets, LLM-as-judge, A/B testing), multimodal (OCR, vision, audio), fine-tuning, prompt engineering, embeddings, routage de LLM.
+- **Systèmes agentiques :** harnais d'agents (boucle agentique, tool calling, middlewares, mémoire, human-in-the-loop), LangChain, LangGraph, Deep Agents, Pydantic AI, RAG, GraphRAG, MCP (client et serveur, FastMCP), structured outputs, sécurité des agents (prompt injection), evals (golden sets, LLM-as-judge, A/B testing), multimodal (OCR, vision, audio), fine-tuning, prompt engineering, embeddings, routage de LLM.
 - **Deep learning :** PyTorch, PyTorch Lightning, Transformers, vision par ordinateur, modèles de diffusion (DDPM, DDIM), NLP, CNN, U-Net, YOLO, GAN (StyleGAN2), VAE (ResVAE, PairVAE), apprentissage par renforcement.
 - **Langages et données :** Python, FastAPI, SQL, C#, Weaviate, PostgreSQL, MongoDB, Qdrant, pgvector, Hugging Face, API Mistral et OpenAI, scikit-learn, Pandas, NumPy, GeoPandas, HDF5.
 - **Infrastructure :** Docker, Singularity, Conda, GitLab CI, AWS, Celery, RabbitMQ, S3 et MinIO, Airflow, MLflow, Langfuse, HPC (Slurm, Jean Zay), Linux.
-- **Pratiques :** architecture logicielle, SOLID, design patterns, UML, tests unitaires, Scrum.
+- **Pratiques :** architecture logicielle, SOLID, design patterns, UML, typage (Pydantic), tests unitaires, Scrum.
 - Ne pas mettre Kubernetes ni Helm.
 
 ## Règles de rédaction
@@ -210,7 +213,8 @@ Toulouse.
 - Pas de tirets cadratins ni de points médians ; pas de titres marketing.
 - « Canada », pas « Montréal ».
 - Pas de noms de clients, pas de volumes de documents par client, pas de téléphone, pas de salaire ni de projets personnels de carrière dans les réponses de l'agent.
-- Garder « estimé » sur le -40 à -50 %.
+- Écrire « -40 %, mesuré sur un jeu de données » (plus « estimé », plus « 40 à 50 % »).
+- Toute modification du CV se valide avec Julien en avant/après, et n'invente aucun fait.
 
 ## Divers
 

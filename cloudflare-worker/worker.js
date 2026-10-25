@@ -94,7 +94,7 @@ Phase 2 : conception et developpement de MetScore, une bibliotheque modulaire de
 Resultats : performances equivalentes ou superieures au StyleGAN avec 20% de calcul en moins grace aux techniques DDIM. MetScore est toujours en production chez Meteo France. Co-auteur du papier AMS 2025.
 Stack : DDPM, DDIM, StyleGAN, PyTorch, Docker, CI/CD, tests unitaires, Jean Zay (multi-GPU DDP, 8 GPUs).
 
-PROJET DeepFaune — CNRS/INEE:
+PROJET DeepFaune — CNRS:
 Objectif : reconnaissance et classification d'animaux sur images de pieges photos. Dataset enorme de 1,5 million d'images, 24 especes.
 Travail de Julien : gestion du desequilibre du dataset (data augmentation + oversampling), test de methodes de tracking (DeepSORT, trop lent), exploration de tous les modeles YOLO pour trouver le compromis vitesse CPU / qualite des predictions, optimisation de la pipeline d'inference (batching, GPU si possible, multi-CPU), accompagnement sur l'utilisation du supercalculateur Jean Zay.
 Resultats : 93% accuracy sur 24 especes, 3x plus rapide, publication peer-reviewed.
@@ -112,7 +112,7 @@ Stack : StyleGAN2, PyTorch, Slurm.
 
 PROJET AUTOFILL — CEA:
 Objectif : les chercheurs du CEA etudient des nanomateriaux avec differentes techniques (lumiere, rayons X) qui produisent des signaux 1D de caracterisation. Ces methodes sont couteuses et ne couvrent pas tous les materiaux/tailles/formes. Le but : utiliser l'IA pour completer ce dataset lacunaire.
-Julien a propose des autoencodeurs (ResVAE) pour reconstruire les signaux, puis un PairVAE pour faire de la "traduction entre techniques" (LES vers SAXS et inversement). Il a aussi conseille l'equipe (non-informatique) sur les formats de donnees (adoption du format HDF5). MAE de 0,98.
+Julien a propose des autoencodeurs (ResVAE) pour reconstruire les signaux, puis un PairVAE pour faire de la "traduction entre techniques" (LES vers SAXS et inversement). Il a aussi conseille l'equipe (non-informatique) sur les formats de donnees (adoption du format HDF5).
 Ce projet montre sa capacite a vulgariser aupres d'equipes d'autres domaines d'expertise.
 Stack : PyTorch Lightning, ResVAE, PairVAE, HDF5, MLFlow, CNN.
 

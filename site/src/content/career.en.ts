@@ -4,11 +4,11 @@ import type { CareerContent, HarnessLayer } from "./types";
 export const careerEn: CareerContent = {
   title: "AI engineer, LLM agents and RAG in production",
   summary:
-    "I design **agent harnesses** and ship LLM agents and RAG systems that run in production at customer sites, after **four years of deep learning** on a national supercomputer at CNRS (PyTorch, multi-GPU). Two peer-reviewed publications.",
+    "I design **agent harnesses** and ship LLM agents and RAG systems on a multi-tenant platform (business units, clients), after **four years of deep learning** on a national supercomputer at CNRS (PyTorch, multi-GPU). Two peer-reviewed publications.",
   askAgent: "Ask the agent",
   timeline: [
     { id: "bl", kind: "work", current: true, org: "Berger-Levrault", role: "AI Engineer, Athena agent platform", dates: "since Jan. 2026", target: "bl" },
-    { id: "cnrs", kind: "work", org: "CNRS (PNRIA)", role: "Machine Learning Engineer, 10+ research projects", dates: "Dec. 2021 to Jan. 2026", target: "cnrs" },
+    { id: "cnrs", kind: "work", org: "CNRS", role: "Machine Learning Engineer, 10+ research projects", dates: "Dec. 2021 to Jan. 2026", target: "cnrs" },
     { id: "agileo", kind: "work", org: "Agileo Automation", role: "Software engineer, work-study", dates: "Aug. 2020 to Sept. 2021", target: "agileo" },
     { id: "master", kind: "school", org: "Université Paul Sabatier", role: "MSc in AI and pattern recognition", dates: "2019 to 2021", target: "formation" },
     { id: "licence", kind: "school", org: "Université Paul Sabatier", role: "BSc in computer science", dates: "2016 to 2019", target: "formation" },
@@ -29,7 +29,7 @@ export const careerEn: CareerContent = {
       place: "Toulouse, AI R&D team",
       dates: "Jan. 2026 to present",
       context:
-        "Athena is Berger-Levrault's agent platform, connected to its customers' documents and business APIs: local government, healthcare, legal, industry, maintenance, public-sector HR. I joined at the proof-of-concept stage; it now holds **100k documents**, has run **a six-month pilot with 70 users**, and is moving to production. I work across the whole chain, from workshops with the business units to deployment at the customer, often in fields that are new to me.",
+        "Athena is Berger-Levrault's agent platform, connected to its customers' documents and business APIs: local government, healthcare, legal, industry, maintenance, public-sector HR. I joined at the proof-of-concept stage; it now holds **250k documents** and runs **a six-month pilot with 70 users**, whose feedback is coming in. I work across the whole chain, from workshops with customers and business units to production on the platform, often in fields that are new to me.",
       note: "On the product side, three AI engineers, a designer and a DevOps engineer; on the research side, a manager, a researcher and three PhD students, with whom we share the GraphRAG and hallucination work.",
       groups: [
         {
@@ -38,22 +38,20 @@ export const careerEn: CareerContent = {
             {
               name: "Athena's agent harness",
               status: "In production",
-              text: "**A single agent loop**, configured per profile and extended through middlewares, in place of a router over fixed agents.",
+              text: "**A single, tool-first agent loop**, configured per profile and extended through middlewares.",
               details: [
-                "Before: a router sent each question to a dedicated agent (RAG, MCP APIs, reports). Every new need meant a new graph.",
-                "After: one loop picks its own tools, skills and sub-agents. **I designed this architecture** and lead it, in workshops with the team, on LangChain and LangGraph.",
+                "Rebuilt tool-first: one loop picks its own tools, skills and sub-agents. **I designed this architecture** and I am the team's go-to person on it, on LangChain, LangGraph and Pydantic AI.",
                 "Middlewares add persistent memory, human approval of sensitive actions, context summarisation under a token budget, guardrails and a shared event contract.",
-                "**Both architectures run side by side in production** and go through the same evaluation bench. Migration to Deep Agents under way.",
+                "The same loop carries Deep Agents planning and sub-agents.",
               ],
               widget: "harness",
               metrics: [
                 {
-                  id: "inference-cost", value: "-40 to -50%",
-                  label: "inference cost, from prompt caching shared across conversations, tenants and customers",
-                  estimate: true,
+                  id: "inference-cost", value: "-40%",
+                  label: "inference cost, from prompt caching shared across conversations, tenants and customers, measured on a dataset",
                 },
               ],
-              stack: ["LangChain", "LangGraph", "Deep Agents", "Python"],
+              stack: ["LangChain", "LangGraph", "Pydantic AI", "Deep Agents", "Python"],
             },
             {
               name: "Tools and sourced answers",
@@ -104,7 +102,7 @@ export const careerEn: CareerContent = {
               id: "content-extractor",
               name: "Content-extractor",
               status: "Deployed",
-              text: "The platform's multimodal extraction service, **rebuilt from scratch**: OCR, images, PDF, DOCX and audio.",
+              text: "The platform's multimodal extraction service, **rebuilt from scratch, solo**: OCR, images, PDF, DOCX and audio.",
               problem: "At the start, a simple image extractor that was hard to extend, and costly LLM calls over large document volumes.",
               details: [
                 "FastAPI service redesigned from scratch: **7 extraction pipelines** behind a factory/registry architecture, so a new format is added without touching the rest.",
@@ -134,8 +132,8 @@ export const careerEn: CareerContent = {
               text: "From public-sector annual reviews to training plans, then each customer's RAG ingestion on Airflow.",
               problem: "Building public-sector training plans from annual review notes, a field I did not know.",
               details: [
-                "**LLM chain designed from scratch**: needs extracted from the reviews, normalised, deduplicated, grouped across employees, then matched against a training catalogue (structured outputs). Demonstrator shown to stakeholders, industrialisation under way.",
-                "As a team, RAG ingestion on Airflow: **one DAG per customer** (PDFs, manuals, work orders, machine documentation), enriched by data augmentation, chunking, embeddings, generated and indexed questions and keywords, and time filters.",
+                "**LLM chain designed from scratch, as a team of two**: needs extracted from the reviews, normalised, deduplicated, grouped across employees, then matched against a training catalogue (structured outputs). Demonstrator shown to stakeholders, industrialisation under way.",
+                "As a team, on the existing Airflow pipeline, RAG ingestion: **one DAG per customer** (PDFs, manuals, work orders, machine documentation), enriched by data augmentation, chunking, embeddings, generated and indexed questions and keywords, and time filters.",
               ],
               stack: ["Structured outputs", "Airflow", "Embeddings"],
             },
@@ -146,12 +144,12 @@ export const careerEn: CareerContent = {
     },
     {
       id: "cnrs",
-      org: "CNRS (PNRIA)",
+      org: "CNRS",
       title: "Machine Learning Engineer",
       place: "Toulouse",
       dates: "Dec. 2021 to Jan. 2026, 4 years",
       context:
-        "I was one of the **twenty engineers** of France's national AI research programme, provided free of charge to research labs across the country. The researchers were experts in their field, rarely in AI: we brought the code design, model training and use of the **Jean Zay supercomputer** (up to 8 GPUs with DDP, Slurm, PyTorch profiling). **More than 10 projects** of 6 to 12 months, two at a time, for Météo France, CNES, CEA, INEE and universities.",
+        "I was one of the **twenty engineers** of France's national AI research programme, provided free of charge to research labs across the country. The researchers were experts in their field, rarely in AI: we brought the code design, model training and use of the **Jean Zay supercomputer** (up to 8 GPUs with DDP, Slurm, PyTorch profiling). **More than 10 projects** of 6 to 12 months, two at a time, for Météo France, CNES, CEA, CNRS labs and universities.",
       note: "What the job required: switching fields every six months, explaining to researchers who are not computer scientists, proposing solutions rather than executing, and owning the whole cycle, from data to deployment.",
       groups: [
         {
@@ -174,7 +172,7 @@ export const careerEn: CareerContent = {
             },
             {
               id: "deepfaune",
-              name: "DeepFaune, CNRS and INEE",
+              name: "DeepFaune, CNRS",
               status: "Published",
               text: "Recognising species in camera-trap images: **1.5 million images, 24 classes**.",
               problem: "Ecologists sorting millions of camera-trap images by hand.",
@@ -212,7 +210,6 @@ export const careerEn: CareerContent = {
                 "Advised the team, who were not computer scientists, on their data formats: moved them to HDF5.",
                 "Configurable library, reusable for other materials.",
               ],
-              metrics: [{ id: "autofill-mae", value: "0.98", label: "mean absolute error" }],
               stack: ["PyTorch Lightning", "VAE", "HDF5", "MLflow"],
             },
             {
@@ -300,7 +297,7 @@ export const careerEn: CareerContent = {
     },
     {
       name: "The DeepFaune initiative: a collaborative effort towards the automatic identification of European fauna in camera trap images",
-      venue: "Peer-reviewed paper",
+      venue: "European Journal of Wildlife Research, 2023",
       text: "Co-author. The species recognition model of the DeepFaune project.",
       url: "https://scholar.google.fr/citations?view_op=view_citation&hl=fr&user=iUFJqVMAAAAJ&citation_for_view=iUFJqVMAAAAJ:u5HHmVD_uO8C",
     },
@@ -342,7 +339,7 @@ export const careerEn: CareerContent = {
       label: "Agentic systems",
       items: [
         { name: "Agent harnesses", detail: "agent loop, tool calling, middleware, memory, human-in-the-loop" },
-        { name: "LangChain, LangGraph, Deep Agents" },
+        { name: "LangChain, LangGraph, Deep Agents, Pydantic AI" },
         { name: "RAG and MCP" },
         { name: "Evaluation", detail: "golden sets, LLM-as-judge, A/B testing" },
         { name: "Multimodal", detail: "OCR, vision, audio" },
@@ -352,7 +349,7 @@ export const careerEn: CareerContent = {
     {
       label: "Languages and data",
       items: [
-        { name: "Python, PyTorch, FastAPI" },
+        { name: "Python, PyTorch, FastAPI", detail: "typing, Pydantic, unit tests" },
         { name: "SQL, PostgreSQL, MongoDB" },
         { name: "Weaviate" },
         { name: "Hugging Face" },
@@ -373,8 +370,8 @@ export const careerEn: CareerContent = {
 };
 
 export const harnessEn: HarnessLayer[] = [
-  { id: "loop", name: "Agent loop", text: "The model picks a tool, reads the result and goes again until it can answer. **One loop for every business line**, instead of a router dispatching to fixed agents." },
-  { id: "context", name: "Context", text: "The context is summarised and kept within a token budget at every turn. The shared prefix is cached across conversations, tenants and clients: **inference costs cut by an estimated 40-50%**." },
+  { id: "loop", name: "Agent loop", text: "The model picks a tool, reads the result and goes again until it can answer. **One loop for every business line**, treating RAG, web search and APIs as tools." },
+  { id: "context", name: "Context", text: "The context is summarised and kept within a token budget at every turn. The shared prefix is cached across conversations, tenants and clients: **inference costs cut by 40%**, measured on a dataset." },
   { id: "tools", name: "Tools", text: "Agentic RAG, web search, calculator, skills, sub-agents and MCP servers, all plugged into the same loop: **adding a tool no longer means building a new graph**. The MCP servers for business APIs come out of MCP Builder, which generates them with a human in the loop." },
   { id: "memory", name: "Memory", text: "Persistent memory: what was established in one conversation stays available in the next ones." },
   { id: "guardrails", name: "Guardrails", text: "Retrieved content is sandboxed: **a document read by the agent cannot give it orders**. That is the defence against indirect prompt injection." },

@@ -17,6 +17,7 @@ import os
 INK = HexColor("#1A1A1A")
 BODY = HexColor("#2B2B2B")
 MUTED = HexColor("#6B6B6B")
+CONTEXT = HexColor("#4A4A4A")
 RULE = HexColor("#D7D7D7")
 LINK = "#1F5673"
 
@@ -46,19 +47,19 @@ CONTACT = (
 )
 
 SUMMARY = (
-    "Conception de harnais agentiques (orchestration d'agents) et mise en production d'agents LLM et de systèmes RAG chez "
-    "des clients, après "
+    "Conception et mise en production d'agents LLM et de systèmes RAG sur une plateforme "
+    "multi-tenant (business units et clients), après "
     "quatre ans de deep learning sur supercalculateur au CNRS (PyTorch, multi-GPU). "
     "Deux publications peer-reviewed."
 )
 
 SKILLS = [
     ("Systèmes agentiques",
-     "Orchestration d'agents et harnais (boucle agentique, tool calling, middlewares, mémoire, human-in-the-loop), "
-     "LangChain / LangGraph / Deep Agents, RAG, MCP, evals (golden sets, LLM-as-judge, A/B "
-     "testing), multimodal (OCR, vision, audio)"),
+     "Orchestration d'agents (tool calling, middlewares, mémoire, human-in-the-loop), "
+     "LangChain / LangGraph / Deep Agents, Pydantic AI, RAG (Retrieval-Augmented Generation), MCP, evals (golden sets, LLM-as-judge), "
+     "multimodal (OCR, vision, audio)"),
     ("Langages &amp; données",
-     "Python, PyTorch (multi-GPU, fine-tuning), FastAPI, SQL, Weaviate, PostgreSQL, MongoDB, Hugging Face, API Mistral et OpenAI"),
+     "Python (typage, Pydantic, tests unitaires), PyTorch (multi-GPU, fine-tuning), FastAPI, SQL, Weaviate, PostgreSQL, MongoDB, Hugging Face, API Mistral et OpenAI"),
     ("Infrastructure",
      "Docker, GitLab CI, AWS, Celery, RabbitMQ, Airflow, Langfuse, Slurm, Linux"),
 ]
@@ -67,55 +68,53 @@ EXPERIENCE = [
     {
         "title": "AI Engineer",
         "org": "Berger-Levrault",
-        "place": "Toulouse (équipe R&amp;D IA)",
+        "place": "Toulouse (équipe R&amp;D IA, 7 personnes)",
         "dates": "Janv. 2026 - présent",
         "context": (
-            "Athena, plateforme agentique branchée sur les documents et APIs métier de "
-            "ses clients (collectivités, juridique, industrie, RH publique) : 100k "
-            "documents, pilote de 6 mois avec 70 utilisateurs, mise en production en cours. "
-            "Besoins recueillis auprès des business units, ateliers clients."
+            "Athena, la plateforme agentique de Berger-Levrault : des agents branchés sur les "
+            "documents et les APIs métier de ses clients (collectivités, juridique, industrie, "
+            "RH publique). 250k documents, un pilote de 70 utilisateurs dont les retours "
+            "arrivent, besoins recueillis en ateliers avec les clients et les business units."
         ),
         "groups": [
             ("Cœur de la plateforme", [
-                "<b>Harnais et orchestration d'agents</b> (LangChain / LangGraph), architecture conçue et portée. "
-                "Passage d'un routeur d'agents à une boucle agentique configurée par "
-                "profil, étendue par middlewares : mémoire persistante, validation humaine des "
-                "actions sensibles, gestion du contexte (résumé, budget de tokens), garde-fous, "
-                "skills, sous-agents. Prompt caching partagé entre conversations, tenants et clients : -40 à -50 % de coûts d'inférence (estimé). Migration en cours vers Deep Agents.",
+                "<b>Orchestration d'agents</b> (LangChain, LangGraph, Pydantic AI) : architecture conçue, référent de l'équipe sur le sujet. "
+                "Refonte en agent tool-first : une boucle agentique unique, configurée par profil, "
+                "qui appelle RAG, recherche web, calcul et serveurs MCP comme des outils. "
+                "Middlewares : mémoire persistante, validation humaine des "
+                "actions sensibles, gestion du contexte (résumé, budget de tokens), garde-fous. "
+                "La même boucle porte la planification et les sous-agents de Deep Agents.",
 
-                "<b>Outils de l'agent</b> : RAG agentique, recherche web, calcul et serveurs MCP, "
-                "sur la même boucle, sans graphe par outil.",
+                "<b>Prompt caching</b> partagé entre conversations, tenants et clients : -40 % de "
+                "coûts d'inférence, mesuré sur un jeu de données.",
 
                 "<b>Évaluation et monitoring</b> : refonte du monitoring sous Langfuse v4 (traces, "
                 "datasets, évaluations et scoring automatiques, LLM-as-judge), golden sets, comparaison "
                 "de modèles, de prompts et d'architectures, suivi des régressions et des coûts.",
-
-                "<b>Sécurité</b> : cloisonnement des contenus récupérés contre l'injection de prompt indirecte.",
             ]),
             ("Services et pipelines LLM", [
-                "<b>Content-extractor</b>, extraction multimodale (OCR / PDF / DOCX / audio) : "
+                "<b>Content-extractor</b> (seul), extraction multimodale (OCR / PDF / DOCX / audio) : "
                 "service FastAPI créé de zéro, 7 pipelines, batch asynchrone (Celery + API batch Mistral), "
                 "architecture factory/registry. Déployé, -50 % sur les coûts d'extraction.",
 
                 "<b>Agent de templates</b> : extrait des templates de documents Word, qu'un second "
                 "agent remplit en langage naturel. En production.",
 
-                "<b>Structuration de données métier</b> (RH publique) : comptes rendus "
-                "d'entretiens transformés en besoins normalisés, dédoublonnés, rapprochés d'un "
-                "catalogue. Ingestion RAG enrichie (Airflow) : chunking, embeddings, "
-                "questions indexées.",
+                "<b>Plans de formation</b> (à deux, RH des collectivités) : workflow LLM qui extrait "
+                "des comptes rendus d'entretiens les besoins de formation, dédoublonnés et "
+                "rapprochés du catalogue, pour planifier les sessions.",
             ]),
         ],
     },
     {
         "title": "Machine Learning Engineer",
-        "org": "CNRS (PNRIA)",
+        "org": "CNRS",
         "place": "Toulouse",
         "dates": "Déc. 2021 - Janv. 2026 (4 ans)",
         "context": (
             "Ingénieur intégré aux équipes de recherche (météo, astrophysique, matériaux, "
             "éthologie, biologie) : plus de 10 projets de 6 à 12 mois, 2 en parallèle, du recueil "
-            "du besoin à la livraison, pour Météo France, CNES, CEA, INEE. Entraînement et fine-tuning sur le supercalculateur "
+            "du besoin à la livraison, pour Météo France, le CNES, le CEA et des laboratoires du CNRS. Entraînement et fine-tuning sur le supercalculateur "
             "Jean Zay (multi-GPU DDP, Slurm). Formation d'introduction aux LLMs pour 25 doctorants."
         ),
         "groups": [
@@ -123,23 +122,22 @@ EXPERIENCE = [
                 "<b>GENS / MetScore, Météo France :</b> entraînement multi-GPU et fine-tuning d'un "
                 "modèle de diffusion (DDPM) en PyTorch ; conception de MetScore (métriques), "
                 "toujours en production. POC : -20 % de calcul, qualité équivalente. "
-                "Co-auteur, AIES 2025.",
+                "Troisième auteur, revue AIES (AMS), 2025.",
 
-                "<b>DeepFaune, CNRS / INEE :</b> fine-tuning YOLOv8 sur 1,5 M d'images (24 classes), "
+                "<b>DeepFaune, CNRS :</b> fine-tuning YOLOv8 sur 1,5 M d'images (24 classes), "
                 "gestion du déséquilibre de classes. 93 % de précision, inférence 3 fois plus rapide. "
                 "Publication peer-reviewed.",
 
                 "<b>BIGSF, CNES :</b> tech lead sur la refonte d'une librairie U-Net d'analyse "
                 "d'images galactiques, toolbox publique.",
 
-                "<b>AUTOFILL, CEA :</b> PairVAE pour la complétion de données de nanomatériaux "
-                "(MAE 0,98). <b>MORPHOGAN, Univ. Lorraine :</b> refonte d'un code StyleGAN2, "
+                "<b>MORPHOGAN, Univ. Lorraine :</b> refonte d'un code StyleGAN2, "
                 "pipeline automatisée et conteneurisée.",
             ]),
         ],
     },
     {
-        "title": "Ingénieur logiciel",
+        "title": "Ingénieur logiciel (alternance)",
         "org": "Agileo Automation",
         "place": "Montauban",
         "dates": "Août 2020 - Sept. 2021 (1 an)",
@@ -178,7 +176,7 @@ def styles():
         "section": S("section", fontName=FONT_BOLD, fontSize=10.6, leading=12.2, textColor=INK),
         "job": S("job", fontSize=11.2, leading=14, textColor=INK),
         "dates": S("dates", fontSize=9, leading=14, textColor=MUTED, alignment=TA_RIGHT),
-        "context": S("context", fontName=FONT_ITALIC, textColor=MUTED,
+        "context": S("context", textColor=CONTEXT,
                      spaceBefore=2.5, spaceAfter=3.5),
         "group": S("group", fontName=FONT_BOLD, fontSize=8.4, leading=10.5, textColor=MUTED,
                    spaceBefore=3.0, spaceAfter=1.8),
@@ -260,7 +258,7 @@ def build_cv():
     # ─── FORMATION ───
     section("FORMATION")
     story.append(Paragraph(
-        "<b>Master intelligence artificielle et reconnaissance des formes</b>, Université Paul "
+        "<b>Master IA et reconnaissance des formes</b>, Université Paul "
         "Sabatier / IRIT (2021) ; <b>Licence informatique</b>, Université Paul "
         "Sabatier (2019)", s["small"]))
 
@@ -269,19 +267,19 @@ def build_cv():
     story.append(Paragraph(
         f'<a href="https://journals.ametsoc.org/view/journals/aies/4/1/AIES-D-24-0058.1.xml" '
         f'color="{LINK}">Enriching Operational High-Resolution Ensemble Forecasts with '
-        "StyleGAN-2</a>, AIES 2025, peer-reviewed.", s["small"]))
+        "StyleGAN-2</a>, <i>Artificial Intelligence for the Earth Systems</i> (AMS), 2025, "
+        "troisième auteur.", s["small"]))
     story.append(Paragraph(
         f'<a href="https://scholar.google.fr/citations?view_op=view_citation&amp;hl=fr&amp;'
         f'user=iUFJqVMAAAAJ&amp;citation_for_view=iUFJqVMAAAAJ:u5HHmVD_uO8C" color="{LINK}">'
-        "The DeepFaune initiative: automatic identification of European fauna</a>, peer-reviewed.",
+        "The DeepFaune initiative: automatic identification of European fauna</a>, <i>European Journal of "
+        "Wildlife Research</i>, 2023, co-auteur.",
         s["small"]))
     story.append(Paragraph(
         f'<b><a href="https://github.com/langchain-ai/langchain/pull/37008" color="{LINK}">LangChain'
         f"</a></b> : contribution mergée (intégration Mistral) ; "
         f'<b><a href="https://github.com/JulienRabault/LLMock" color="{LINK}">LLMock</a></b> (PyPI) : '
-        f"serveur de mock LLM, 10+ fournisseurs ; "
-        f'<b><a href="https://github.com/JulienRabault/DDPM-weather" color="{LINK}">DDPM-weather</a>'
-        "</b>&nbsp;: diffusion pour images météo.", s["small"]))
+        f"serveur de mock LLM, 10+ fournisseurs.", s["small"]))
     doc.build(story)
     print(f"CV generated: {output}")
 

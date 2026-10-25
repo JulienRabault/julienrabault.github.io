@@ -4,11 +4,11 @@ import type { CareerContent, HarnessLayer } from "./types";
 export const careerFr: CareerContent = {
   title: "Ingénieur IA, agents LLM et RAG en production",
   summary:
-    "Je conçois des **harnais agentiques** et je mets en production des agents LLM et des systèmes RAG chez des clients, après **quatre ans de deep learning** sur supercalculateur au CNRS (PyTorch, multi-GPU). Deux publications peer-reviewed.",
+    "Je conçois des **harnais agentiques** et je mets en production des agents LLM et des systèmes RAG sur une plateforme multi-tenant (business units et clients), après **quatre ans de deep learning** sur supercalculateur au CNRS (PyTorch, multi-GPU). Deux publications peer-reviewed.",
   askAgent: "Poser une question à l'agent",
   timeline: [
     { id: "bl", kind: "work", current: true, org: "Berger-Levrault", role: "AI Engineer, plateforme agentique Athena", dates: "depuis janv. 2026", target: "bl" },
-    { id: "cnrs", kind: "work", org: "CNRS (PNRIA)", role: "Machine Learning Engineer, plus de 10 projets de recherche", dates: "déc. 2021 à janv. 2026", target: "cnrs" },
+    { id: "cnrs", kind: "work", org: "CNRS", role: "Machine Learning Engineer, plus de 10 projets de recherche", dates: "déc. 2021 à janv. 2026", target: "cnrs" },
     { id: "agileo", kind: "work", org: "Agileo Automation", role: "Ingénieur logiciel, en alternance", dates: "août 2020 à sept. 2021", target: "agileo" },
     { id: "master", kind: "school", org: "Université Paul Sabatier", role: "Master IA et reconnaissance des formes", dates: "2019 à 2021", target: "formation" },
     { id: "licence", kind: "school", org: "Université Paul Sabatier", role: "Licence informatique", dates: "2016 à 2019", target: "formation" },
@@ -29,7 +29,7 @@ export const careerFr: CareerContent = {
       place: "Toulouse, équipe R&D IA",
       dates: "Janv. 2026 à aujourd'hui",
       context:
-        "Athena est la plateforme agentique de Berger-Levrault, branchée sur les documents et les APIs métier de ses clients : collectivités, santé, juridique, industrie, maintenance, RH publique. Je l'ai rejointe au stade du POC ; elle compte aujourd'hui **100k documents**, **un pilote de six mois avec 70 utilisateurs** et une mise en production en cours. Je travaille sur toute la chaîne, des ateliers avec les business units jusqu'au déploiement chez le client, souvent sur des métiers que je découvre.",
+        "Athena est la plateforme agentique de Berger-Levrault, branchée sur les documents et les APIs métier de ses clients : collectivités, santé, juridique, industrie, maintenance, RH publique. Je l'ai rejointe au stade du POC ; elle compte aujourd'hui **250k documents** et **un pilote de six mois avec 70 utilisateurs**, dont les retours arrivent. Je travaille sur toute la chaîne, des ateliers avec les clients et les business units jusqu'à la mise en production sur la plateforme, souvent sur des métiers que je découvre.",
       note: "Côté produit, trois ingénieurs IA, un designer et un DevOps ; côté recherche, un manager, un chercheur et trois doctorants, avec qui nous partageons les sujets de GraphRAG et d'hallucinations.",
       groups: [
         {
@@ -38,22 +38,20 @@ export const careerFr: CareerContent = {
             {
               name: "Harnais agentique d'Athena",
               status: "En production",
-              text: "**Une seule boucle agentique**, configurée par profil et étendue par des middlewares, à la place d'un routeur d'agents figés.",
+              text: "**Une seule boucle agentique, tool-first**, configurée par profil et étendue par des middlewares.",
               details: [
-                "Avant : un routeur aiguillait chaque question vers un agent dédié (RAG, APIs MCP, rapports). Chaque nouveau besoin demandait un nouveau graphe.",
-                "Après : une boucle unique choisit ses outils, ses skills et ses sous-agents. **J'ai conçu cette architecture** et je la porte, en ateliers avec l'équipe, sur LangChain et LangGraph.",
+                "Refonte en agent tool-first : une boucle unique choisit ses outils, ses skills et ses sous-agents. **J'ai conçu cette architecture** et j'en suis le référent dans l'équipe, sur LangChain, LangGraph et Pydantic AI.",
                 "Les middlewares ajoutent la mémoire persistante, la validation humaine des actions sensibles, le résumé du contexte sous budget de tokens, les garde-fous et un contrat d'événements commun.",
-                "**Les deux architectures tournent en parallèle en production** et passent sur le même banc d'évaluation. Migration en cours vers Deep Agents.",
+                "La même boucle porte la planification et les sous-agents de Deep Agents.",
               ],
               widget: "harness",
               metrics: [
                 {
-                  id: "inference-cost", value: "-40 à -50 %",
-                  label: "de coûts d'inférence, grâce à un prompt caching partagé entre conversations, tenants et clients",
-                  estimate: true,
+                  id: "inference-cost", value: "-40 %",
+                  label: "de coûts d'inférence grâce à un prompt caching partagé entre conversations, tenants et clients, mesuré sur un jeu de données",
                 },
               ],
-              stack: ["LangChain", "LangGraph", "Deep Agents", "Python"],
+              stack: ["LangChain", "LangGraph", "Pydantic AI", "Deep Agents", "Python"],
             },
             {
               name: "Outils et réponses sourcées",
@@ -104,7 +102,7 @@ export const careerFr: CareerContent = {
               id: "content-extractor",
               name: "Content-extractor",
               status: "Déployé",
-              text: "Le service d'extraction multimodale de la plateforme, **refait de zéro** : OCR, images, PDF, DOCX et audio.",
+              text: "Le service d'extraction multimodale de la plateforme, **refait de zéro, seul** : OCR, images, PDF, DOCX et audio.",
               problem: "Au départ, un extracteur d'images simple, peu modulable, et des appels LLM coûteux sur de gros volumes de documents.",
               details: [
                 "Service FastAPI repensé de zéro : **7 pipelines d'extraction** derrière une architecture factory/registry, à laquelle on ajoute un format sans toucher au reste.",
@@ -134,8 +132,8 @@ export const careerFr: CareerContent = {
               text: "Des entretiens annuels du secteur public aux plans de formation, puis l'ingestion RAG de chaque client sous Airflow.",
               problem: "Construire les plans de formation du secteur public à partir des comptes rendus d'entretiens, un métier que je ne connaissais pas.",
               details: [
-                "**Chaîne LLM conçue de zéro** : besoins extraits des entretiens, normalisés, dédoublonnés, regroupés entre collaborateurs, puis rapprochés d'un catalogue de formations (structured outputs). Démonstrateur présenté aux parties prenantes, industrialisation en cours.",
-                "En équipe, l'ingestion RAG sous Airflow : **un DAG par client** (PDF, notices, ordres de travail, documentation machine), enrichi par data augmentation, chunking, embeddings, questions et mots-clés générés puis indexés, et filtres temporels.",
+                "**Chaîne LLM conçue de zéro, à deux** : besoins extraits des entretiens, normalisés, dédoublonnés, regroupés entre collaborateurs, puis rapprochés d'un catalogue de formations (structured outputs). Démonstrateur présenté aux parties prenantes, industrialisation en cours.",
+                "En équipe, sur la pipeline Airflow existante, l'ingestion RAG : **un DAG par client** (PDF, notices, ordres de travail, documentation machine), enrichi par data augmentation, chunking, embeddings, questions et mots-clés générés puis indexés, et filtres temporels.",
               ],
               stack: ["Structured outputs", "Airflow", "Embeddings"],
             },
@@ -146,12 +144,12 @@ export const careerFr: CareerContent = {
     },
     {
       id: "cnrs",
-      org: "CNRS (PNRIA)",
+      org: "CNRS",
       title: "Machine Learning Engineer",
       place: "Toulouse",
       dates: "Déc. 2021 à janv. 2026, 4 ans",
       context:
-        "J'étais l'un des **vingt ingénieurs** du Programme national de recherche en IA, mis gratuitement à disposition des laboratoires de toute la France. Les chercheurs étaient experts de leur domaine, rarement de l'IA : nous apportions la conception du code, l'entraînement des modèles et l'usage du **supercalculateur Jean Zay** (jusqu'à 8 GPUs en DDP, Slurm, profiling PyTorch). **Plus de 10 projets** de 6 à 12 mois, deux en parallèle, pour Météo France, le CNES, le CEA, l'INEE et des universités.",
+        "J'étais l'un des **vingt ingénieurs** du Programme national de recherche en IA, mis gratuitement à disposition des laboratoires de toute la France. Les chercheurs étaient experts de leur domaine, rarement de l'IA : nous apportions la conception du code, l'entraînement des modèles et l'usage du **supercalculateur Jean Zay** (jusqu'à 8 GPUs en DDP, Slurm, profiling PyTorch). **Plus de 10 projets** de 6 à 12 mois, deux en parallèle, pour Météo France, le CNES, le CEA, des laboratoires du CNRS et des universités.",
       note: "Ce que ce poste demandait : changer de domaine tous les six mois, expliquer à des chercheurs qui ne sont pas informaticiens, proposer des solutions plutôt qu'exécuter, et tenir tout le cycle, des données au déploiement.",
       groups: [
         {
@@ -174,7 +172,7 @@ export const careerFr: CareerContent = {
             },
             {
               id: "deepfaune",
-              name: "DeepFaune, CNRS et INEE",
+              name: "DeepFaune, CNRS",
               status: "Publié",
               text: "Reconnaître les espèces sur les images de pièges photographiques : **1,5 million d'images, 24 classes**.",
               problem: "Des écologues qui trient à la main des millions d'images de pièges photographiques.",
@@ -212,7 +210,6 @@ export const careerFr: CareerContent = {
                 "Conseil à l'équipe, qui n'était pas informaticienne, sur ses formats de données : passage à HDF5.",
                 "Librairie paramétrable, réutilisable pour d'autres matériaux.",
               ],
-              metrics: [{ id: "autofill-mae", value: "0,98", label: "d'erreur absolue moyenne" }],
               stack: ["PyTorch Lightning", "VAE", "HDF5", "MLflow"],
             },
             {
@@ -300,7 +297,7 @@ export const careerFr: CareerContent = {
     },
     {
       name: "The DeepFaune initiative: a collaborative effort towards the automatic identification of European fauna in camera trap images",
-      venue: "Article peer-reviewed",
+      venue: "European Journal of Wildlife Research, 2023",
       text: "Co-auteur. Le modèle de reconnaissance d'espèces du projet DeepFaune.",
       url: "https://scholar.google.fr/citations?view_op=view_citation&hl=fr&user=iUFJqVMAAAAJ&citation_for_view=iUFJqVMAAAAJ:u5HHmVD_uO8C",
     },
@@ -342,7 +339,7 @@ export const careerFr: CareerContent = {
       label: "Systèmes agentiques",
       items: [
         { name: "Harnais d'agents", detail: "boucle agentique, tool calling, middlewares, mémoire, human-in-the-loop" },
-        { name: "LangChain, LangGraph, Deep Agents" },
+        { name: "LangChain, LangGraph, Deep Agents, Pydantic AI" },
         { name: "RAG et MCP" },
         { name: "Évaluation", detail: "golden sets, LLM-as-judge, A/B testing" },
         { name: "Multimodal", detail: "OCR, vision, audio" },
@@ -352,7 +349,7 @@ export const careerFr: CareerContent = {
     {
       label: "Langages et données",
       items: [
-        { name: "Python, PyTorch, FastAPI" },
+        { name: "Python, PyTorch, FastAPI", detail: "typage, Pydantic, tests unitaires" },
         { name: "SQL, PostgreSQL, MongoDB" },
         { name: "Weaviate" },
         { name: "Hugging Face" },
@@ -373,8 +370,8 @@ export const careerFr: CareerContent = {
 };
 
 export const harnessFr: HarnessLayer[] = [
-  { id: "loop", name: "Boucle agentique", text: "Le modèle choisit un outil, lit le résultat et recommence jusqu'à pouvoir répondre. **Une seule boucle pour tous les métiers**, au lieu d'un routeur qui aiguillait vers des agents figés." },
-  { id: "context", name: "Contexte", text: "Le contexte est résumé et tenu dans un budget de tokens à chaque tour. Le préfixe commun est mis en cache et partagé entre conversations, tenants et clients : **-40 à -50 % de coûts d'inférence**, d'après mon estimation." },
+  { id: "loop", name: "Boucle agentique", text: "Le modèle choisit un outil, lit le résultat et recommence jusqu'à pouvoir répondre. **Une seule boucle pour tous les métiers**, qui traite RAG, recherche web et APIs comme des outils." },
+  { id: "context", name: "Contexte", text: "Le contexte est résumé et tenu dans un budget de tokens à chaque tour. Le préfixe commun est mis en cache et partagé entre conversations, tenants et clients : **-40 % de coûts d'inférence**, mesuré sur un jeu de données." },
   { id: "tools", name: "Outils", text: "RAG agentique, recherche web, calcul, skills, sous-agents et serveurs MCP, tous branchés sur la même boucle : **ajouter un outil ne demande plus de construire un graphe**. Les serveurs MCP des APIs métier sortent de MCP Builder, qui les génère avec un humain dans la boucle." },
   { id: "memory", name: "Mémoire", text: "Une mémoire persistante : ce qui a été établi dans une conversation reste disponible dans les suivantes." },
   { id: "guardrails", name: "Garde-fous", text: "Les contenus récupérés sont cloisonnés : **un document lu par l'agent ne peut pas lui donner d'ordres**. C'est la parade à l'injection de prompt indirecte." },
