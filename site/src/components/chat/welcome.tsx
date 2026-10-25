@@ -4,7 +4,10 @@ import { Composer } from "@/components/chat/composer";
 import type { SiteContent } from "@/content/types";
 import type { ChatStatus } from "@/lib/use-agent-chat";
 import { useMediaQuery } from "@/lib/use-media-query";
-import { motion, type Variants } from "motion/react";
+import { cn } from "@/lib/utils";
+import { CornerDownLeftIcon } from "lucide-react";
+import { AnimatePresence, motion, type Variants } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import { Emphasis } from "@/components/emphasis";
 import { LegalDialog } from "@/components/legal-dialog";
 
@@ -30,6 +33,17 @@ export function Welcome({ content, status, remaining, onSend, onStop, onOpenCare
   const { profile, ui, suggestions } = content;
   const small = useMediaQuery("(max-width: 640px)");
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const inline = useRef<HTMLDivElement>(null);
+  const [inlineVisible, setInlineVisible] = useState(true);
+  const docked = small && !inlineVisible;
+
+  useEffect(() => {
+    const target = inline.current;
+    if (!small || !target) return;
+    const observer = new IntersectionObserver(([entry]) => setInlineVisible(entry.isIntersecting), { threshold: 0.5 });
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [small]);
 
   return (
     <main className="relative flex flex-1 flex-col overflow-y-auto">
@@ -71,24 +85,37 @@ export function Welcome({ content, status, remaining, onSend, onStop, onOpenCare
           {profile.availability}
         </motion.p>
 
-        <motion.div className="mt-12 w-full text-left" variants={rise}>
+        {/* L'agent parle le premier : une bulle de chat se comprend sans explication, même hors du métier. */}
+        <motion.div className="mt-10 flex w-full items-start gap-3 text-left" variants={rise}>
+          <AgentOrb className="mt-1" dot={1.5} size={34} />
+          <p className="rounded-2xl rounded-tl-md border bg-card px-4 py-3 text-[15px] leading-relaxed shadow-[0_1px_2px_rgb(42_32_25/0.05)]">
+            {ui.greeting}
+          </p>
+        </motion.div>
+
+        <motion.div className="mt-4 w-full text-left" ref={inline} variants={rise}>
           <motion.div layoutId="composer">
             <Composer autoFocus content={content} onSend={onSend} onStop={onStop} remaining={remaining} rotate status={status} />
           </motion.div>
         </motion.div>
 
-        <motion.div className="mt-4 flex flex-wrap justify-center gap-2" variants={rise}>
-          {suggestions.map((s) => (
-            <button
-              className="rounded-full border bg-card/60 px-3.5 py-1.5 text-[13.5px] text-muted-foreground transition-colors hover:border-ochre/50 hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
-              disabled={remaining === 0}
-              key={s}
-              onClick={() => onSend(s)}
-              type="button"
-            >
-              {s}
-            </button>
-          ))}
+        <motion.div className="mt-6 w-full" variants={rise}>
+          <p className="mb-2.5 text-left text-[13.5px] text-muted-foreground sm:text-center">{ui.suggestionsLead}</p>
+          {/* Sur téléphone, une question par ligne, pleine largeur : un bouton à toucher, pas une étiquette. */}
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:justify-center">
+            {suggestions.map((s) => (
+              <button
+                className="group flex items-center justify-between gap-3 rounded-xl border border-ochre/25 bg-card px-4 py-2.5 text-left text-[14.5px] transition-colors hover:border-ochre/60 disabled:pointer-events-none disabled:opacity-50 sm:rounded-full sm:py-1.5 sm:text-[13.5px]"
+                disabled={remaining === 0}
+                key={s}
+                onClick={() => onSend(s)}
+                type="button"
+              >
+                {s}
+                <CornerDownLeftIcon aria-hidden className="size-4 shrink-0 text-ochre transition-transform group-hover:translate-x-0.5 sm:size-3.5" />
+              </button>
+            ))}
+          </div>
         </motion.div>
 
         <motion.p className="mt-12 text-muted-foreground text-sm" variants={rise}>
@@ -116,9 +143,24 @@ export function Welcome({ content, status, remaining, onSend, onStop, onOpenCare
       </motion.div>
 
       {/* Collé au bas de la fenêtre, même sur un grand écran ; repoussé sous le contenu s'il manque de place. */}
-      <footer className="relative flex justify-center px-4 pt-2 pb-5">
+      <footer className={cn("relative flex justify-center px-4 pt-2 pb-5", docked && "pb-28")}>
         <LegalDialog legal={content.legal} />
       </footer>
+
+      {/* Sur téléphone, dès que le champ quitte l'écran, une barre de saisie reste en bas, comme dans une messagerie. */}
+      <AnimatePresence>
+        {docked && (
+          <motion.div
+            animate={{ y: 0 }}
+            className="fixed inset-x-0 bottom-0 z-20 border-t bg-background/90 px-3 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur"
+            exit={{ y: "110%" }}
+            initial={reduced ? false : { y: "110%" }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Composer content={content} onSend={onSend} onStop={onStop} remaining={remaining} status={status} />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </main>
   );
 }

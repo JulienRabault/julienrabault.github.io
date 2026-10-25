@@ -24,6 +24,9 @@ export const fr: SiteContent = frenchSpacing({
   },
   ui: {
     askLead: "Posez votre question à l'agent du site. Il répond à partir de mon parcours et cite ses sources.",
+    greeting:
+      "Bonjour, je suis l'agent du site. Écrivez-moi votre question sur Julien, comme à ChatGPT : je réponds à partir de son parcours, sources à l'appui.",
+    suggestionsLead: "Ou touchez une question :",
     placeholder: "Posez une question sur mon parcours",
     downloadCv: "Télécharger le CV",
     downloadCvShort: "CV",

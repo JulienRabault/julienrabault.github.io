@@ -739,17 +739,20 @@ async function handleAdminStats(request, env, corsOrigin) {
   const devices = await bindSourceFilter(env.ANALYTICS_DB.prepare(`
     SELECT
       CASE
-        WHEN lower(user_agent) LIKE '%ipad%' OR lower(user_agent) LIKE '%tablet%' THEN 'Tablet'
-        WHEN lower(user_agent) LIKE '%mobi%' OR lower(user_agent) LIKE '%iphone%' OR lower(user_agent) LIKE '%android%' THEN 'Mobile'
-        WHEN user_agent IS NULL OR user_agent = '' THEN 'Unknown'
-        ELSE 'Desktop'
+        WHEN lower(user_agent) LIKE '%ipad%' OR lower(user_agent) LIKE '%tablet%' THEN 'tablet'
+        WHEN lower(user_agent) LIKE '%mobi%' OR lower(user_agent) LIKE '%iphone%' OR lower(user_agent) LIKE '%android%' THEN 'mobile'
+        WHEN user_agent IS NULL OR user_agent = '' THEN 'unknown'
+        ELSE 'desktop'
       END AS device,
-      COUNT(*) AS page_views,
-      COUNT(DISTINCT visitor_id) AS unique_visitors
+      SUM(CASE WHEN event_type = 'page_view' THEN 1 ELSE 0 END) AS page_views,
+      COUNT(DISTINCT CASE WHEN event_type = 'page_view' THEN visitor_id END) AS unique_visitors,
+      -- Ceux qui ont écrit au chat : le taux par appareil dit si l'accueil se comprend sur téléphone.
+      COUNT(DISTINCT CASE WHEN event_type = 'chat_message' THEN visitor_id END) AS chat_users
     FROM analytics_events
-    WHERE event_type = 'page_view' AND created_at >= ? AND created_at < ?
+    WHERE event_type IN ('page_view', 'chat_message') AND created_at >= ? AND created_at < ?
     ${SOURCE_FILTER_CONDITION}
     GROUP BY device
+    HAVING unique_visitors > 0
     ORDER BY page_views DESC
   `), [since, nowIso], sourceFilters).all();
 

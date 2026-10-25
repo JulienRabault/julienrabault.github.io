@@ -74,9 +74,9 @@ export function demoStats(days: number, source?: string): Stats {
       { organization: "Bell Canada", page_views: 22, unique_visitors: 9 },
     ],
     devices: [
-      { device: "desktop", page_views: 290, unique_visitors: 121 },
-      { device: "mobile", page_views: 118, unique_visitors: 60 },
-      { device: "tablet", page_views: 4, unique_visitors: 2 },
+      { device: "desktop", page_views: 290, unique_visitors: 121, chat_users: 38 },
+      { device: "mobile", page_views: 118, unique_visitors: 60, chat_users: 7 },
+      { device: "tablet", page_views: 4, unique_visitors: 2, chat_users: 0 },
     ],
     recruiterActions: [
       { event_type: "career_open", events: 64, unique_visitors: 51 },

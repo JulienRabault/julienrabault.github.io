@@ -23,6 +23,9 @@ export const en: SiteContent = {
   },
   ui: {
     askLead: "Ask the site's agent. It answers from my background and cites its sources.",
+    greeting:
+      "Hi, I'm the site's agent. Type your question about Julien, like you would with ChatGPT: I answer from his background and cite my sources.",
+    suggestionsLead: "Or tap a question:",
     placeholder: "Ask about my background",
     downloadCv: "Download CV",
     downloadCvShort: "CV",

@@ -17,6 +17,10 @@ export interface Profile {
 
 export interface UiStrings {
   askLead: string;
+  /** Le premier message de l'agent, à l'accueil : il dit qu'on peut lui écrire. */
+  greeting: string;
+  /** Au-dessus des questions toutes faites : on peut les toucher. */
+  suggestionsLead: string;
   placeholder: string;
   downloadCv: string;
   downloadCvShort: string;

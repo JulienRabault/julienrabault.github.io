@@ -81,7 +81,7 @@ export interface Stats {
   topCampaigns: CampaignRow[];
   topCountries: (CountRow & { country: string })[];
   topOrganizations: (CountRow & { organization: string })[];
-  devices: (CountRow & { device: string })[];
+  devices: (CountRow & { device: string; chat_users?: number })[];
   recruiterActions: { event_type: string; events: number; unique_visitors: number }[];
   recentActions: ActionRow[];
   recentQuestions: QuestionRow[];

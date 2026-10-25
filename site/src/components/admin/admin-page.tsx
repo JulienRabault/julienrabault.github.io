@@ -17,7 +17,13 @@ import { StatStrip } from "./stat-strip";
 import { TrendChart } from "./trend-chart";
 
 const PERIODS = [7, 30, 90];
-const DEVICES: Record<string, string> = { desktop: "Ordinateur", mobile: "Mobile", tablet: "Tablette" };
+const DEVICES: Record<string, string> = { desktop: "Ordinateur", mobile: "Mobile", tablet: "Tablette", unknown: "Inconnu" };
+
+/** La part des visiteurs d'un appareil qui ont écrit au chat ; rien tant que le worker ne la compte pas. */
+function chatShare(chatUsers: number | undefined, visitors: number): string | undefined {
+  if (chatUsers === undefined || visitors === 0) return undefined;
+  return `${Math.round((100 * chatUsers) / visitors)} % écrivent`;
+}
 
 function Block({ title, aside, className, children }: { title: string; aside?: ReactNode; className?: string; children: ReactNode }) {
   return (
@@ -68,7 +74,11 @@ function Audience({ stats }: { stats: Stats }) {
         unit="visiteurs"
       />
       <RankedList
-        items={stats.devices.map((row) => ({ label: DEVICES[row.device] ?? row.device, value: row.unique_visitors }))}
+        items={stats.devices.map((row) => ({
+          label: DEVICES[row.device] ?? row.device,
+          value: row.unique_visitors,
+          note: chatShare(row.chat_users, row.unique_visitors),
+        }))}
         title="Appareils"
         unit="visiteurs"
       />

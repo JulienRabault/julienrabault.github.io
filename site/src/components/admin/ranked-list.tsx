@@ -1,6 +1,8 @@
 export interface RankedItem {
   label: string;
   value: number;
+  /** Un complément discret après le libellé, par exemple un taux. */
+  note?: string;
 }
 
 interface RankedListProps {
@@ -31,7 +33,10 @@ export function RankedList({ title, items, unit, empty = "Rien sur la période."
                 className="absolute inset-y-1 left-0 -z-10 rounded-md bg-ochre-soft/70"
                 style={{ width: `${(item.value / max) * 100}%` }}
               />
-              <span className="min-w-0 flex-1 truncate pl-2">{item.label}</span>
+              <span className="min-w-0 flex-1 truncate pl-2">
+                {item.label}
+                {item.note && <span className="ml-2 text-[12.5px] text-muted-foreground">{item.note}</span>}
+              </span>
               <span className="pr-1 text-muted-foreground tabular-nums">
                 {item.value.toLocaleString("fr-FR")}
                 <span className="sr-only"> {unit}</span>
