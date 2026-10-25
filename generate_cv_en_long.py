@@ -54,17 +54,16 @@ SUMMARY = (
 
 SKILLS = [
     ("Agentic systems",
-     "Agent harnesses (agent loop, tool calling, middleware, memory, human-in-the-loop), LangChain / "
+     "Agent orchestration and harnesses (agent loop, tool calling, middleware, memory, human-in-the-loop), LangChain / "
      "LangGraph / Deep Agents, agentic RAG, MCP, evals (datasets, golden sets, LLM-as-judge, A/B testing), "
-     "observability, agent security, inference cost tracking, multimodal (OCR, vision, audio), "
-     "fine-tuning"),
+     "observability, agent security, inference cost tracking, multimodal (OCR, vision, audio)"),
     ("Languages &amp; data",
      "Python, FastAPI, SQL, Weaviate, PostgreSQL, MongoDB, Hugging Face, Mistral and OpenAI APIs"),
     ("Infrastructure",
      "Docker, GitLab CI, AWS, Celery, RabbitMQ, S3, Airflow, MLflow, Langfuse, "
      "Slurm, Linux"),
     ("Machine learning",
-     "PyTorch, Transformers, multi-GPU training (DDP), diffusion models, computer vision, "
+     "PyTorch, Transformers, fine-tuning, multi-GPU training (DDP), diffusion models, computer vision, "
      "U-Net, YOLO, GAN, VAE"),
 ]
 
@@ -102,10 +101,6 @@ EXPERIENCE = [
 
             "<b>Agent security</b>: sandboxing of retrieved content against indirect prompt "
             "injection, execution bounds on tools (timeouts, per-profile restrictions).",
-
-            "<b>MCP Builder</b>: turns internal business APIs into MCP servers. An LLM selects the "
-            "useful endpoints, audits their gaps and generates purpose-built tools (workflows or "
-            "Python code via FastMCP), human-in-the-loop.",
 
             "<b>Content-extractor</b>, multimodal extraction (OCR / PDF / DOCX / audio): FastAPI "
             "service built from scratch, 7 extraction pipelines, async batch processing (Celery + Mistral "

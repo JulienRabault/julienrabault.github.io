@@ -54,11 +54,11 @@ SUMMARY = (
 
 SKILLS = [
     ("Agentic systems",
-     "Agent harnesses (agent loop, tool calling, middleware, memory, human-in-the-loop), "
+     "Agent orchestration (agent loop, tool calling, middleware, memory, human-in-the-loop), "
      "LangChain / LangGraph / Deep Agents, RAG, MCP, evals (golden sets, LLM-as-judge, A/B "
-     "testing), multimodal (OCR, vision, audio), fine-tuning"),
+     "testing), multimodal (OCR, vision, audio)"),
     ("Languages &amp; data",
-     "Python, PyTorch, FastAPI, SQL, Weaviate, PostgreSQL, MongoDB, Hugging Face, Mistral and OpenAI APIs"),
+     "Python, PyTorch (multi-GPU, fine-tuning), FastAPI, SQL, Weaviate, PostgreSQL, MongoDB, Hugging Face, Mistral and OpenAI APIs"),
     ("Infrastructure",
      "Docker, GitLab CI, AWS, Celery, RabbitMQ, Airflow, Langfuse, Slurm, Linux"),
 ]
@@ -77,24 +77,20 @@ EXPERIENCE = [
         ),
         "groups": [
             ("Platform core", [
-                "<b>Agent harness</b> (LangChain / LangGraph), architecture designed and owned. Moved "
+                "<b>Agent harness and orchestration</b> (LangChain / LangGraph), architecture designed and owned. Moved "
                 "from a router (one agent per task) to a single agent loop configured per profile "
                 "and extended through middleware: persistent memory, human approval of sensitive "
                 "actions, context management (summarisation, token budget), guardrails, skills, "
                 "sub-agents. Prompt caching shared across conversations, tenants and clients: inference costs cut by an estimated 40-50%. Now migrating to Deep Agents.",
 
                 "<b>Agent tools</b>: agentic RAG, web search, calculator and the matching MCP "
-                "servers, all plugged into the same loop. Adding a tool no longer means building a "
-                "new graph.",
+                "servers, all plugged into the same loop, with no graph to build per tool.",
 
                 "<b>Evaluation and monitoring</b>: rebuilt monitoring on Langfuse v4 (traces, "
                 "datasets, automated evaluations and scoring, LLM-as-judge), golden sets, "
-                "model, prompt and architecture comparisons, regression and cost tracking; "
-                "sandboxing of retrieved content against indirect prompt injection.",
+                "model, prompt and architecture comparisons, regression and cost tracking.",
 
-                "<b>MCP Builder</b>: turns internal business APIs into MCP servers. An LLM selects the "
-                "useful endpoints, audits their gaps and generates purpose-built tools (workflows "
-                "or Python code via FastMCP), human-in-the-loop.",
+                "<b>Security</b>: sandboxing of retrieved content against indirect prompt injection.",
             ]),
             ("LLM services and pipelines", [
                 "<b>Content-extractor</b>, multimodal extraction (OCR / PDF / DOCX / audio): "

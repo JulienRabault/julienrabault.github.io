@@ -46,7 +46,7 @@ CONTACT = (
 )
 
 SUMMARY = (
-    "Conception de harnais agentiques et mise en production d'agents LLM et de systèmes RAG chez "
+    "Conception de harnais agentiques (orchestration d'agents) et mise en production d'agents LLM et de systèmes RAG chez "
     "des clients, après "
     "quatre ans de deep learning sur supercalculateur au CNRS (PyTorch, multi-GPU). "
     "Deux publications peer-reviewed."
@@ -54,11 +54,11 @@ SUMMARY = (
 
 SKILLS = [
     ("Systèmes agentiques",
-     "Harnais d'agents (boucle agentique, tool calling, middlewares, mémoire, human-in-the-loop), "
+     "Orchestration d'agents et harnais (boucle agentique, tool calling, middlewares, mémoire, human-in-the-loop), "
      "LangChain / LangGraph / Deep Agents, RAG, MCP, evals (golden sets, LLM-as-judge, A/B "
-     "testing), multimodal (OCR, vision, audio), fine-tuning"),
+     "testing), multimodal (OCR, vision, audio)"),
     ("Langages &amp; données",
-     "Python, PyTorch, FastAPI, SQL, Weaviate, PostgreSQL, MongoDB, Hugging Face, API Mistral et OpenAI"),
+     "Python, PyTorch (multi-GPU, fine-tuning), FastAPI, SQL, Weaviate, PostgreSQL, MongoDB, Hugging Face, API Mistral et OpenAI"),
     ("Infrastructure",
      "Docker, GitLab CI, AWS, Celery, RabbitMQ, Airflow, Langfuse, Slurm, Linux"),
 ]
@@ -77,7 +77,7 @@ EXPERIENCE = [
         ),
         "groups": [
             ("Cœur de la plateforme", [
-                "<b>Harnais agentique</b> (LangChain / LangGraph), architecture conçue et portée. "
+                "<b>Harnais et orchestration d'agents</b> (LangChain / LangGraph), architecture conçue et portée. "
                 "Passage d'un routeur d'agents à une boucle agentique configurée par "
                 "profil, étendue par middlewares : mémoire persistante, validation humaine des "
                 "actions sensibles, gestion du contexte (résumé, budget de tokens), garde-fous, "
@@ -88,12 +88,9 @@ EXPERIENCE = [
 
                 "<b>Évaluation et monitoring</b> : refonte du monitoring sous Langfuse v4 (traces, "
                 "datasets, évaluations et scoring automatiques, LLM-as-judge), golden sets, comparaison "
-                "de modèles, de prompts et d'architectures, suivi des régressions et des coûts ; cloisonnement "
-                "des contenus récupérés contre l'injection de prompt indirecte.",
+                "de modèles, de prompts et d'architectures, suivi des régressions et des coûts.",
 
-                "<b>MCP Builder</b> : transforme les APIs métier internes en serveurs MCP. Un LLM sélectionne "
-                "les endpoints utiles, audite leurs lacunes et génère des tools sur mesure (workflows "
-                "ou code Python via FastMCP), en human-in-the-loop.",
+                "<b>Sécurité</b> : cloisonnement des contenus récupérés contre l'injection de prompt indirecte.",
             ]),
             ("Services et pipelines LLM", [
                 "<b>Content-extractor</b>, extraction multimodale (OCR / PDF / DOCX / audio) : "
