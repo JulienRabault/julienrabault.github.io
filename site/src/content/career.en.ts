@@ -41,7 +41,7 @@ export const careerEn: CareerContent = {
               text: "**A single, tool-first agent loop**, configured per profile and extended through middlewares.",
               details: [
                 "Rebuilt tool-first: one loop picks its own tools, skills and sub-agents. **I designed this architecture** and I am the team's go-to person on it, on LangChain, LangGraph and Pydantic AI.",
-                "Middlewares add persistent memory, human approval of sensitive actions, context summarisation under a token budget, guardrails and a shared event contract.",
+                "Middlewares add persistent memory, human approval of sensitive actions, context engineering (summarisation, token budget), guardrails and a shared event contract.",
                 "The same loop carries Deep Agents planning and sub-agents.",
               ],
               widget: "harness",

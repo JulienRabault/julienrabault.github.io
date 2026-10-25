@@ -82,7 +82,7 @@ EXPERIENCE = [
                 "it tool-first: a single agent loop, configured per profile, that calls RAG, web "
                 "search, a calculator and MCP servers as tools. "
                 "Middleware: persistent memory, human approval of sensitive "
-                "actions, context management (summarisation, token budget), guardrails. The same "
+                "actions, context engineering (summarisation, token budget), guardrails. The same "
                 "loop carries Deep Agents planning and sub-agents.",
 
                 "<b>Prompt caching</b> shared across conversations, tenants and clients: inference "

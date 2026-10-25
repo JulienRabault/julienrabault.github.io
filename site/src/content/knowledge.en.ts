@@ -13,7 +13,7 @@ export const knowledgeEn: Record<string, Source> = {
     org: "Berger-Levrault",
     period: "since Jan. 2026",
     title: "Agent harness",
-    text: "Architecture designed by Julien, the team's go-to person on it (LangChain, LangGraph, Pydantic AI depending on the workflow). Rebuilt tool-first: a single agent loop, configured per profile and extended through middleware, that calls RAG, web search, a calculator and MCP servers as tools. Middleware: persistent memory, human approval of sensitive actions, context management (summarisation, token budget), guardrails, skills, sub-agents, a shared event contract. The same loop carries Deep Agents planning and sub-agents. Prompt caching shared across conversations, tenants and clients: inference costs cut by 40%, measured on a dataset. Decisions made as a team, in workshops: skills, sub-agents, source citations, handling of documents uploaded by the user.",
+    text: "Architecture designed by Julien, the team's go-to person on it (LangChain, LangGraph, Pydantic AI depending on the workflow). Rebuilt tool-first: a single agent loop, configured per profile and extended through middleware, that calls RAG, web search, a calculator and MCP servers as tools. Middleware: persistent memory, human approval of sensitive actions, context engineering (summarisation, token budget), guardrails, skills, sub-agents, a shared event contract. The same loop carries Deep Agents planning and sub-agents. Prompt caching shared across conversations, tenants and clients: inference costs cut by 40%, measured on a dataset. Decisions made as a team, in workshops: skills, sub-agents, source citations, handling of documents uploaded by the user.",
   },
   "bl-tools": {
     org: "Berger-Levrault",

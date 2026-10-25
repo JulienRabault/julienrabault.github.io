@@ -82,7 +82,7 @@ EXPERIENCE = [
                 "Refonte en agent tool-first : une boucle agentique unique, configurée par profil, "
                 "qui appelle RAG, recherche web, calcul et serveurs MCP comme des outils. "
                 "Middlewares : mémoire persistante, validation humaine des "
-                "actions sensibles, gestion du contexte (résumé, budget de tokens), garde-fous. "
+                "actions sensibles, context engineering (résumé du contexte, budget de tokens), garde-fous. "
                 "La même boucle porte la planification et les sous-agents de Deep Agents.",
 
                 "<b>Prompt caching</b> partagé entre conversations, tenants et clients : -40 % de "

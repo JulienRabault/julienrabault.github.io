@@ -41,7 +41,7 @@ export const careerFr: CareerContent = {
               text: "**Une seule boucle agentique, tool-first**, configurée par profil et étendue par des middlewares.",
               details: [
                 "Refonte en agent tool-first : une boucle unique choisit ses outils, ses skills et ses sous-agents. **J'ai conçu cette architecture** et j'en suis le référent dans l'équipe, sur LangChain, LangGraph et Pydantic AI.",
-                "Les middlewares ajoutent la mémoire persistante, la validation humaine des actions sensibles, le résumé du contexte sous budget de tokens, les garde-fous et un contrat d'événements commun.",
+                "Les middlewares ajoutent la mémoire persistante, la validation humaine des actions sensibles, le context engineering (résumé du contexte, budget de tokens), les garde-fous et un contrat d'événements commun.",
                 "La même boucle porte la planification et les sous-agents de Deep Agents.",
               ],
               widget: "harness",

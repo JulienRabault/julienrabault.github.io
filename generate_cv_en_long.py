@@ -89,7 +89,7 @@ EXPERIENCE = [
             "it. "
             "Rebuilt it tool-first: a single agent loop configured per profile and extended "
             "through middleware: persistent memory, human approval of sensitive actions, context "
-            "management (summarisation, token budget), guardrails, skill management, sub-agent "
+            "engineering (summarisation, token budget), guardrails, skill management, sub-agent "
             "orchestration and a unified event contract. RAG, web search, a calculator and MCP "
             "servers are tools of that agent, so adding a tool no longer means building a new "
             "graph. The same loop carries Deep Agents (LangChain) planning and sub-agents.",

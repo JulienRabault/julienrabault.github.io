@@ -89,7 +89,7 @@ EXPERIENCE = [
             "Pydantic AI sur certains workflows) : architecture conçue, référent de l'équipe sur "
             "le sujet. Refonte en agent tool-first : une boucle agentique unique, configurée par "
             "profil et étendue par middlewares : mémoire persistante, approbation humaine des "
-            "actions sensibles, gestion du contexte (résumé, budget de tokens), garde-fous, "
+            "actions sensibles, context engineering (résumé du contexte, budget de tokens), garde-fous, "
             "gestion des skills, orchestration de sous-agents et contrat d'événements unifié. "
             "RAG, recherche web, calcul et serveurs MCP sont des outils de cet agent : en ajouter "
             "un ne demande plus de construire un graphe. La même boucle porte la planification "
