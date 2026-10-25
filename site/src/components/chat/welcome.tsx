@@ -73,7 +73,7 @@ export function Welcome({ content, status, remaining, onSend, onStop, onOpenCare
         >
           {profile.name}
         </motion.h1>
-        {/* Une idée par ligne : ce qu'il fait, d'où il vient. La disponibilité vient après, à part. */}
+        {/* Une idée par ligne : ce qu'il fait, d'où il vient. La disponibilité passe en bas, pour que le chat arrive vite. */}
         <motion.div className="mt-5 max-w-[60ch] space-y-1 text-[17px] text-muted-foreground leading-[1.6] sm:text-[18.5px]" variants={rise}>
           {profile.intro.split("\n").map((line) => (
             <p className="text-balance" key={line}>
@@ -81,9 +81,6 @@ export function Welcome({ content, status, remaining, onSend, onStop, onOpenCare
             </p>
           ))}
         </motion.div>
-        <motion.p className="mt-4 max-w-[60ch] text-balance text-[15px] text-muted-foreground" variants={rise}>
-          {profile.availability}
-        </motion.p>
 
         {/* L'agent parle le premier : une bulle de chat se comprend sans explication, même hors du métier. */}
         <motion.div className="mt-10 flex w-full items-start gap-3 text-left" variants={rise}>
@@ -99,8 +96,7 @@ export function Welcome({ content, status, remaining, onSend, onStop, onOpenCare
           </motion.div>
         </motion.div>
 
-        <motion.div className="mt-6 w-full" variants={rise}>
-          <p className="mb-2.5 text-left text-[13.5px] text-muted-foreground sm:text-center">{ui.suggestionsLead}</p>
+        <motion.div className="mt-4 w-full" variants={rise}>
           {/* Sur téléphone, une question par ligne, pleine largeur : un bouton à toucher, pas une étiquette. */}
           <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:justify-center">
             {suggestions.map((s) => (
@@ -118,7 +114,10 @@ export function Welcome({ content, status, remaining, onSend, onStop, onOpenCare
           </div>
         </motion.div>
 
-        <motion.p className="mt-12 text-muted-foreground text-sm" variants={rise}>
+        <motion.p className="mt-12 text-balance text-muted-foreground text-sm" variants={rise}>
+          {profile.availability}
+        </motion.p>
+        <motion.p className="mt-2 text-muted-foreground text-sm" variants={rise}>
           {ui.noTime}{" "}
           <button className={LINK} onClick={onOpenCareer} type="button">
             {ui.careerInline}
